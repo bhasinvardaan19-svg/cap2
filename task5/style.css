@@ -1,0 +1,59 @@
+body {
+    font-family: Arial;
+    margin: 0;
+}
+
+/* Navigation bar */
+.navbar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    background-color: darkblue;
+    padding: 15px 30px;
+    border-bottom: 3px solid orange;
+}
+
+/* College logo */
+.logo {
+    color: white;
+    font-size: 26px;
+    font-weight: bold;
+    font-family: Georgia;
+}
+
+/* Menu links container */
+.menu {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Menu links */
+.menu a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    border: 1px solid white;
+}
+
+/* Hover effect */
+.menu a:hover {
+    background-color: orange;
+    color: black;
+}
+
+/* Responsive layout for small screens */
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .menu {
+        flex-direction: column;
+        align-items: center;
+    }
+}

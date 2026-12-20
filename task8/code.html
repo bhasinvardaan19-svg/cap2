@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Spice Garden - Food Ordering and Billing</title>
+</head>
+<body>
+  <h1>Spice Garden - Food Ordering and Billing</h1>
+  <p>Press F12 and open the Console to see the menu results.</p>
+
+  <script>
+    // Task 1: array of food item objects
+    const foodMenu = [
+      { itemId: 101, itemName: "Chicken Biryani", itemPrice: 280, inStock: true },
+      { itemId: 102, itemName: "Masala Dosa", itemPrice: 110, inStock: true },
+      { itemId: 103, itemName: "Chole Bhature", itemPrice: 150, inStock: true },
+      { itemId: 104, itemName: "Tandoori Platter", itemPrice: 350, inStock: false },
+      { itemId: 105, itemName: "Samosa", itemPrice: 40, inStock: true },
+      { itemId: 106, itemName: "Mango Lassi", itemPrice: 80, inStock: true }
+    ];
+
+    // Task 2: data types
+    let numberValue = 5;                    // Number
+    let stringValue = "Spice Garden";       // String
+    let booleanValue = false;               // Boolean
+    let nullValue = null;                   // Null
+    let undefinedValue;                     // Undefined
+    let objectValue = foodMenu[1];          // Object
+    let arrayValue = [101, 102, 103, 104];  // Array
+    console.log("Number:", typeof numberValue);
+    console.log("String:", typeof stringValue);
+    console.log("Boolean:", typeof booleanValue);
+    console.log("Null:", nullValue);
+    console.log("Undefined:", undefinedValue);
+    console.log("Object:", typeof objectValue);
+    console.log("Array:", Array.isArray(arrayValue));
+
+    // Task 3: prompt()
+    let userName = prompt("Please enter your name:");
+    let orderId = Number(prompt("Enter the Item ID to order (101-106):"));
+    let orderQty = Number(prompt("How many would you like?"));
+
+    // Task 4: confirm()
+    let memberStatus = confirm("Are you a registered member? (OK = Yes, Cancel = No)");
+
+    // Task 5: find()
+    let chosenItem = foodMenu.find(function (food) {
+      return food.itemId === orderId;
+    });
+    console.log("Item found:", chosenItem);
+
+    // Task 6: map()
+    let availableList = foodMenu
+      .filter(function (food) { return food.inStock; })
+      .map(function (food) { return food.itemName; });
+    console.log("Available items:", availableList);
+
+    // Task 7: filter()
+    let budgetItems = foodMenu.filter(function (food) {
+      return food.itemPrice < 200;
+    });
+    console.log("Items priced below Rs.200:", budgetItems);
+
+    // Task 8: forEach()
+    console.log("Menu (available items only):");
+    foodMenu.forEach(function (food) {
+      if (food.inStock) {
+        console.log(food.itemName + " : Rs." + food.itemPrice);
+      }
+    });
+
+    // Task 9: reduce()
+    let totalMenuValue = foodMenu.reduce(function (total, food) {
+      return total + food.itemPrice;
+    }, 0);
+    console.log("Total value of the menu: Rs." + totalMenuValue);
+
+    if (chosenItem && chosenItem.inStock && orderQty > 0) {
+
+      // Task 10: arithmetic and assignment operators
+      let billAmount = chosenItem.itemPrice * orderQty;
+
+      // Task 11: comparison and logical operators
+      let qualifiesForDiscount = billAmount >= 500;
+      let memberWithDiscount = memberStatus && qualifiesForDiscount;
+      console.log("Is member:", memberStatus);
+      console.log("Order is Rs.500 or more:", qualifiesForDiscount);
+      console.log("Member and Rs.500 or more:", memberWithDiscount);
+
+      // Task 12: ternary operator
+      let discountRate = qualifiesForDiscount ? (memberStatus ? 15 : 5) : 0;
+      let savedAmount = billAmount * discountRate / 100;
+      let payableAmount = billAmount;
+      payableAmount -= savedAmount;
+
+      // Task 13: alert()
+      alert(
+        "====== SPICE GARDEN BILL ======\n" +
+        "Customer Name: " + userName + "\n" +
+        "Item Ordered: " + chosenItem.itemName + "\n" +
+        "Quantity: " + orderQty + "\n" +
+        "Total Amount: Rs." + billAmount + "\n" +
+        "Discount (" + discountRate + "%): Rs." + savedAmount + "\n" +
+        "Amount to Pay: Rs." + payableAmount
+      );
+
+      // Task 14: console.log()
+      console.log("Amount to pay: Rs." + payableAmount);
+    } else {
+      alert("Sorry, this item is unavailable or the details entered are invalid.");
+    }
+  </script>
+</body>
+</html>

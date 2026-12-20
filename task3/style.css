@@ -1,0 +1,93 @@
+body {
+    font-family: Arial;
+    margin: 0;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: darkblue;
+    color: white;
+    padding: 15px 30px;
+}
+
+.header input {
+    padding: 8px;
+    width: 250px;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    background-color: lightgrey;
+    padding: 10px 30px;
+}
+
+.nav a {
+    text-decoration: none;
+    color: black;
+}
+
+/* Categories */
+.categories {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+}
+
+.category {
+    flex: 1;
+    background-color: lightblue;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Products */
+.products {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    flex: 1;
+    border: 1px solid gray;
+    text-align: center;
+    padding: 15px;
+}
+
+.card button {
+    background-color: orange;
+    border: none;
+    padding: 8px 15px;
+}
+
+/* Footer */
+.footer {
+    background-color: darkblue;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+.social {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.social a {
+    color: white;
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Student Grading System</title>
+</head>
+<body>
+  <!-- Task 1: heading -->
+  <h1>Student Grading System</h1>
+
+  <!-- Task 2: text field for name -->
+  <label for="studentName">Student Name:</label>
+  <input type="text" id="studentName" placeholder="Enter name">
+  <br><br>
+
+  <!-- Task 3: number field for marks -->
+  <label for="studentMarks">Marks (out of 100):</label>
+  <input type="number" id="studentMarks" placeholder="Enter marks">
+  <br><br>
+
+  <!-- Task 4: button -->
+  <button onclick="calculateGrade()">Calculate Grade</button>
+
+  <p id="result"></p>
+
+  <!-- Task 5: script tag -->
+  <script>
+    function calculateGrade() {
+      // Task 6: variables to store name and marks
+      var name = document.getElementById("studentName").value;
+      var marksText = document.getElementById("studentMarks").value;
+      var marks = Number(marksText);
+      var grade;
+      var output = document.getElementById("result");
+
+      // Task 8: validation
+      if (name === "") {
+        output.innerHTML = "Error: Please enter the student's name.";
+        return;
+      }
+      if (marksText === "" || marks < 0 || marks > 100) {
+        output.innerHTML = "Error: Marks must be between 0 and 100.";
+        return;
+      }
+
+      // Task 7: if-else-if-else for grade
+      if (marks >= 90) {
+        grade = "A+";
+      } else if (marks >= 80) {
+        grade = "A";
+      } else if (marks >= 70) {
+        grade = "B";
+      } else if (marks >= 60) {
+        grade = "C";
+      } else if (marks >= 40) {
+        grade = "D";
+      } else {
+        grade = "Fail";
+      }
+
+      // Task 9: display name, marks and grade
+      output.innerHTML = "Name: " + name + "<br>" +
+                         "Marks: " + marks + "<br>" +
+                         "Grade: " + grade;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShopEasy - Online Shopping</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f4f6f9;
+    }
+
+    /* Requirement 1: Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      background-color: #1b3a6b;
+      color: white;
+      padding: 15px 30px;
+    }
+    header input {
+      padding: 8px;
+      width: 250px;
+      border: none;
+      border-radius: 5px;
+    }
+    header button {
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      background-color: #f39c12;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Requirement 2: Navigation */
+    nav {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      gap: 30px;
+      background-color: #2e5c9a;
+      padding: 12px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      padding: 20px 30px;
+    }
+    h2 {
+      color: #1b3a6b;
+    }
+
+    /* Requirement 3: Categories */
+    .categories {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .category {
+      flex: 1;
+      background-color: #2e5c9a;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    /* Requirements 4 and 5: Products with Flexbox */
+    .products {
+      display: flex;                    /* display: flex */
+      flex-direction: row;              /* flex-direction: row */
+      justify-content: space-between;   /* justify-content: space-between */
+      align-items: center;              /* align-items: center */
+      flex-wrap: wrap;                  /* flex-wrap: wrap */
+      gap: 20px;                        /* gap: 20px */
+    }
+    .card {
+      flex: 1;                          /* flex: 1 */
+      min-width: 220px;
+      background-color: white;
+      border-radius: 8px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    .card h3 {
+      margin: 10px 0 5px;
+    }
+    .price {
+      color: #c0392b;
+      font-weight: bold;
+    }
+    .card button {
+      margin-top: 10px;
+      padding: 8px 20px;
+      border: none;
+      border-radius: 5px;
+      background-color: #27ae60;
+      color: white;
+      cursor: pointer;
+    }
+    .card button:hover {
+      background-color: #1e8449;
+    }
+
+    /* Requirement 6: Footer */
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      background-color: #1b3a6b;
+      color: white;
+      padding: 15px 30px;
+    }
+    footer a {
+      color: white;
+      margin-left: 15px;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Requirement 1: Header with website name and search bar -->
+  <header>
+    <h1>ShopEasy</h1>
+    <div>
+      <input type="text" placeholder="Search for products...">
+      <button>Search</button>
+    </div>
+  </header>
+
+  <!-- Requirement 2: Navigation -->
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Electronics</a>
+    <a href="#">Fashion</a>
+    <a href="#">Books</a>
+    <a href="#">Contact</a>
+  </nav>
+
+  <!-- Requirement 3: Categories -->
+  <section>
+    <h2>Shop by Category</h2>
+    <div class="categories">
+      <div class="category">Electronics</div>
+      <div class="category">Clothing</div>
+      <div class="category">Accessories</div>
+      <div class="category">Books</div>
+    </div>
+  </section>
+
+  <!-- Requirement 4: Six product cards -->
+  <section>
+    <h2>Featured Products</h2>
+    <div class="products">
+
+      <div class="card">
+        <img src="https://picsum.photos/seed/headphones/300/200" alt="Headphones">
+        <h3>Wireless Headphones</h3>
+        <p class="price">Rs. 1,999</p>
+        <button>Buy Now</button>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/seed/watch/300/200" alt="Smart Watch">
+        <h3>Smart Watch</h3>
+        <p class="price">Rs. 2,499</p>

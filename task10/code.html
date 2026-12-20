@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Student Academic Performance Dashboard</title>
+  <style>
+    /* Element selectors */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef2f7;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #0f1f3d;
+      font-size: 28px;
+    }
+    h2 {
+      color: #1f4e79;
+      font-size: 20px;
+    }
+    label {
+      font-weight: bold;
+    }
+
+    /* Class selectors */
+    .container {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .section {
+      background-color: white;
+      width: 320px;
+      padding: 20px;
+      margin: 10px;
+      border: 2px solid #1f4e79;
+      border-radius: 10px;
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 95%;
+      padding: 6px;
+      margin-top: 4px;
+      border: 1px solid #999;
+      border-radius: 5px;
+    }
+    input[type="text"]:hover,
+    input[type="number"]:hover,
+    select:hover {
+      border-color: #1f4e79;
+      background-color: #f0f7ff;
+    }
+    button {
+      background-color: #1f4e79;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #2e86c1;
+    }
+
+    /* ID selector */
+    #result {
+      width: 680px;
+      max-width: 90%;
+      margin: 20px auto;
+      padding: 15px;
+      background-color: white;
+      border: 2px solid #1f4e79;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 16px;
+    }
+    #buttonArea {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Student Academic Performance Dashboard</h1>
+
+  <form id="studentForm" onsubmit="return false;">
+    <div class="container">
+
+      <!-- Student details section -->
+      <div class="section">
+        <h2>Student Details</h2>
+
+        <div class="field">
+          <label for="name">Student Name:</label><br>
+          <input type="text" id="name" placeholder="Enter name" required>
+        </div>
+
+        <div class="field">
+          <label for="sid">Student ID:</label><br>
+          <input type="number" id="sid" placeholder="Enter ID" min="1" required>
+        </div>
+
+        <div class="field">
+          <label for="course">Course:</label><br>
+          <select id="course">
+            <option>B.Tech</option>
+            <option>BCA</option>
+            <option>B.Sc</option>
+            <option>BBA</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Gender:</label><br>
+          <input type="radio" name="gender" value="Male" checked> Male
+          <input type="radio" name="gender" value="Female"> Female
+          <input type="radio" name="gender" value="Other"> Other
+        </div>
+
+        <div class="field">
+          <label>Subjects:</label><br>
+          <input type="checkbox" name="subject" value="Maths" checked> Maths
+          <input type="checkbox" name="subject" value="Science" checked> Science
+          <input type="checkbox" name="subject" value="English" checked> English
+        </div>
+      </div>
+
+      <!-- Marks section -->
+      <div class="section">
+        <h2>Marks</h2>
+
+        <div class="field">
+          <label for="m1">Maths:</label><br>
+          <input type="number" id="m1" placeholder="0 - 100" min="0" max="100" required>
+        </div>
+
+        <div class="field">
+          <label for="m2">Science:</label><br>
+          <input type="number" id="m2" placeholder="0 - 100" min="0" max="100" required>
+        </div>
+
+        <div class="field">
+          <label for="m3">English:</label><br>
+          <input type="number" id="m3" placeholder="0 - 100" min="0" max="100" required>
+        </div>
+      </div>
+    </div>
+
+    <div id="buttonArea">
+      <button type="button" onclick="calculate()">Calculate Performance</button>
+    </div>
+  </form>
+
+  <div id="result">Results will be shown here.</div>
+
+  <script>
+    // Task 17: welcome alert
+    alert("Welcome to the Student Academic Performance Dashboard!");
+
+    // Task 18: prompt for the student's name
+    var promptedName = prompt("Please enter the student's name:");
+    if (promptedName !== null) {
+      document.getElementById("name").value = promptedName;
+    }
+
+    function calculate() {
+      // Task 17: confirm before calculating
+      var proceed = confirm("Do you want to calculate your academic performance?");
+      if (proceed === false) {
+        return;
+      }
+
+      // Task 12: variables to store details and marks
+      var name = document.getElementById("name").value;
+      var id = document.getElementById("sid").value;
+      var course = document.getElementById("course").value;
+      var gender = document.querySelector('input[name="gender"]:checked').value;
+
+      var subjects = "";
+      var boxes = document.querySelectorAll('input[name="subject"]:checked');
+      for (var i = 0; i < boxes.length; i++) {
+        subjects = subjects + boxes[i].value + " ";
+      }
+
+      var m1 = document.getElementById("m1").value;
+      var m2 = document.getElementById("m2").value;
+      var m3 = document.getElementById("m3").value;
+      var result = document.getElementById("result");
+
+      if (name === "" || id === "" || m1 === "" || m2 === "" || m3 === "") {
+        result.innerHTML = "Error: Please fill in all the fields.";
+        return;
+      }
+
+      m1 = Number(m1);
+      m2 = Number(m2);
+      m3 = Number(m3);
+
+      // Task 14 and 20: comparison and logical operators to validate marks
+      var validMarks = (m1 >= 0 && m1 <= 100) &&
+                       (m2 >= 0 && m2 <= 100) &&
+                       (m3 >= 0 && m3 <= 100);
+
+      if (!validMarks) {
+        result.innerHTML = "Error: Marks must be between 0 and 100.";
+        return;
+      }
+
+      // Task 13: arithmetic operators
+      var total = m1 + m2 + m3;
+      var average = total / 3;
+
+      // Task 14: check whether the student passed all subjects (40 is pass mark)
+      var passedAll = m1 >= 40 && m2 >= 40 && m3 >= 40;
+
+      // Task 15: if-else-if-else for grade
+      var grade;
+      if (average >= 90) {
+        grade = "A+";
+      } else if (average >= 80) {
+        grade = "A";
+      } else if (average >= 70) {
+        grade = "B";
+      } else if (average >= 60) {
+        grade = "C";
+      } else if (average >= 40) {
+        grade = "D";
+      } else {
+        grade = "Fail";
+      }
+
+      // Task 16: ternary operator for eligibility
+      var eligibility = passedAll ? "Eligible for the next semester"
+                                  : "Not eligible for the next semester";
+
+      // Task 19: display using DOM
+      result.innerHTML =
+        "<h2>Performance Report</h2>" +
+        "Name: " + name + "<br>" +
+        "Student ID: " + id + "<br>" +
+        "Course: " + course + "<br>" +
+        "Gender: " + gender + "<br>" +
+        "Subjects: " + subjects + "<br>" +
+        "Total Marks: " + total + " / 300<br>" +
+        "Average Marks: " + average.toFixed(2) + "<br>" +
+        "Grade: " + grade + "<br>" +
+        "Result: " + (passedAll ? "Pass" : "Fail") + "<br>" +
+        "<b>" + eligibility + "</b>";
+    }
+  </script>
+</body>
+</html>
